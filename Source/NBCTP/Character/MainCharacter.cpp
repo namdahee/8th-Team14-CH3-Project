@@ -16,6 +16,7 @@ AMainCharacter::AMainCharacter()
     SpringArmComp->SetupAttachment(RootComponent);
     SpringArmComp->TargetArmLength = 400.0f;
     SpringArmComp->bUsePawnControlRotation = true;
+    GetCharacterMovement()->NavAgentProps.bCanCrouch = true;
 
     CameraComp = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
     CameraComp->SetupAttachment(SpringArmComp);
@@ -44,6 +45,7 @@ void AMainCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
         EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AMainCharacter::Move);
         EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AMainCharacter::Look);
         EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &AMainCharacter::Interact);
+        EnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Started, this, &AMainCharacter::ToggleCrouch);
     }
 }
 
@@ -72,6 +74,20 @@ void AMainCharacter::Look(const FInputActionValue& Value)
     {
         AddControllerYawInput(LookAxisVector.X);
         AddControllerPitchInput(LookAxisVector.Y);
+    }
+}
+
+void AMainCharacter::ToggleCrouch()
+{
+    if (bIsCrouching)
+    {
+        UnCrouch();
+        bIsCrouching = false;
+    }
+    else
+    {
+        Crouch();
+        bIsCrouching = true;
     }
 }
 

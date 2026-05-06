@@ -22,6 +22,11 @@ public:
 
     void Interact();
 
+    UFUNCTION()
+    void ToggleCrouch();
+
+    bool bIsCrouching = false;
+
     UPROPERTY(EditAnywhere, Category = "Interaction")
     float TraceDistance = 300.f;
 
@@ -38,6 +43,9 @@ protected:
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
     class UInputAction* LookAction;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+    class UInputAction* CrouchAction;
 
     //test/
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
